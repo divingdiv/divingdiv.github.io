@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Div’s research on learning and reasoning, with scientific software in Julia.">
+<title>Div · AI research and scientific computing</title>
+<link rel="icon" href="art/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://divingdiv.github.io/">
+</head>
+<body id="top">
+<header><a class="brand" href="#top"><img src="art/mark.svg" width="30" height="30" alt="">divingdiv</a>
+<nav><span id="links"><a href="#questions">Research</a><a href="#software">Software</a></span><a href="https://github.com/divingdiv">GitHub ↗</a></nav></header>
+<main>
+<div class="intro">
+<div class="copy"><div class="label">AI Researcher</div>
+<h1>Div<span>.</span></h1>
+<div id="bio"><p>I’m building a NeuroSymbolic architecture for CPUs at <strong>Symbolic Mind</strong>. It draws inspiration from neuroscience and explores a path beyond transformers.</p>
+<p>My current focus is <strong>concept modelling</strong>, <strong>hierarchical latent variables</strong>, <strong>deep temporal autoregression</strong>, <strong>energy based approaches</strong>, <strong>reinforcement learning</strong> and <strong>active inference</strong>.</p>
+</div>
+</div>
+<figure><img src="art/neuron.svg" alt="An ink drawing of a branching neuron with rust colored terminals" width="520" height="490">
+<figcaption><span>Fig. 01</span> Dendritic arbor &nbsp; / &nbsp; schematic</figcaption></figure>
+</div>
+<div id="work" data-notes=""><section id="questions"><h2>Research questions</h2><p>Cognitive science and neuroscience shape how I think about learning and reasoning. Six questions guide my interests.</p>
+<ol>
+<li>How can an agent learn from experience and keep adapting as its environment changes and new information arrives?</li>
+<li>In a stochastic environment with sparse rewards, how can an agent tell which earlier actions contributed to a reward?</li>
+<li>How does higher level planning emerge?</li>
+<li>What structures does an agent need to reason about what would have happened if it had acted differently?</li>
+<li>How can an agent efficiently learn a world model with hierarchical latent variables?</li>
+<li>What can the structure and dynamics of the neocortex, from local circuits to interactions across regions, teach us about learning from limited data and planning flexibly?</li>
+</ol>
+<p>To gauge progress on these questions, I’m interested in challenge tasks where humans still substantially outperform leading AI systems.</p>
+</section>
+<section id="software"><h2>Scientific computing in Julia</h2><p>I build scientific software in Julia. My work ranges from segmenting medical scans into 3D regions to making simulated particle collisions easier to study from Julia.  </p>
+<article class="project"><img width="220" height="140" loading="lazy" alt="" src="art/voxels.svg"><div><p><strong>Medical imaging.</strong> I wrote a Julia algorithm that groups voxels into regions called supervoxels. The results can be inspected in MedEye3d.jl. <a href="https://github.com/divingdiv/SupervoxelSegmentation">SupervoxelSegmentation</a>. </p>
+</div></article><article class="project"><img width="220" height="140" loading="lazy" alt="" src="art/network.svg"><div><p><strong>Machine learning.</strong> I ported a medical imaging study to Flux.jl so I could compare capsule networks with convolutional baselines. The experiments let me vary how much training data each class gets and inspect which classes a model struggles to recognize. <a href="https://github.com/divingdiv/MedCapsNet">MedCapsNet</a>. </p>
+</div></article><article class="project"><img width="220" height="140" loading="lazy" alt="" src="art/tracks.svg"><div><p><strong>Particle physics.</strong> I contribute to the Julia bindings for HepMC3, a C++ library for working with simulated particle collision records. My contributions include exposing run information in Julia and fixing how the bindings load during automated testing. <a href="https://github.com/JuliaHEP/HepMC3.jl">HepMC3.jl</a></p>
+</div></article></section></div>
+</main>
+<footer><a href="https://github.com/divingdiv/divingdiv">GitHub profile ↗</a><a href="https://github.com/divingdiv/divingdiv.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
+<script type="module" src="sync.mjs"></script></body></html>
