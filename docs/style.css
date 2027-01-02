@@ -21,11 +21,10 @@ img {display:block; max-width:100%; height:auto}
 summary {cursor:pointer}
 .masthead nav, footer {display:flex; flex-wrap:wrap; align-items:baseline}
 .masthead {
-  display:grid; grid-template-areas:"photo name links resume" "photo role links resume";
-  grid-template-columns:auto 1fr auto auto; align-items:center; column-gap:18px;
+  display:grid; grid-template-areas:"name links resume" "role links resume";
+  grid-template-columns:1fr auto auto; align-items:center; column-gap:18px;
   padding:clamp(18px,2vw,28px) 0 16px; border-bottom:1px solid;
 }
-.portrait {grid-area:photo; width:clamp(58px,5.2vw,70px); border-radius:50%}
 .masthead h1 {grid-area:name; font-size:28px; line-height:1.2; font-weight:600; letter-spacing:-.018em}
 .role {grid-area:role; width:fit-content; font:12px/1.5 var(--mono); color:var(--gray)}
 .resume {grid-area:resume; color:var(--rust); font:600 13px/2 var(--mono); white-space:nowrap}
@@ -112,8 +111,8 @@ footer a:last-child {margin-left:auto}
 @media(max-height:660px) {.profile {position:static}}
 @media(max-width:900px) {
   .masthead {
-    grid-template-areas:"photo name resume" "photo role resume" "links links links";
-    grid-template-columns:auto 1fr auto; column-gap:12px; padding:18px 0 10px;
+    grid-template-areas:"name resume" "role resume" "links links";
+    grid-template-columns:1fr auto; column-gap:12px; padding:18px 0 10px;
   }
   .masthead h1 {font-size:25px}
   .masthead nav {margin-top:12px; column-gap:24px; line-height:2}
@@ -127,8 +126,7 @@ footer a:last-child {margin-left:auto}
   .manuscript #about {padding-top:24px; border-top:1px solid var(--line)}
 }
 @media(max-width:600px) {
-  .masthead {grid-template-areas:"photo name resume" "photo role role" "links links links"; column-gap:10px}
-  .portrait {width:clamp(46px,13vw,56px)}
+  .masthead {grid-template-areas:"name resume" "role role" "links links"; column-gap:10px}
   .masthead h1 {font-size:clamp(20px,6vw,25px)}
   .role {font-size:clamp(11px,3vw,12px); text-wrap:balance}
   .resume {font-size:12px}
