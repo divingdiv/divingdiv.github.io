@@ -3,30 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Div’s research on learning and reasoning, with scientific software in Julia.">
-<title>Div · AI research and scientific computing</title>
+<meta name="description" content="Divyansh Goyal studies world models, active inference and learning from experience. Research papers, talks, writing and scientific software in Julia.">
+<title>Divyansh Goyal · AI research and scientific computing</title>
 <link rel="icon" href="art/mark.svg">
-<link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://divingdiv.github.io/">
+<link rel="preload" href="fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="experience.css">
 <script defer src="experience.js"></script>
 </head>
 <body id="top">
-<header><a class="brand" href="#top"><img src="art/mark.svg" width="30" height="30" alt="">divingdiv</a>
-<nav><a href="#experience">Experience</a><span id="links">{{nav}}</span><a href="https://github.com/divingdiv">GitHub ↗</a></nav></header>
+<header class="masthead">
+  <h1>Divyansh Goyal</h1>
+  <nav aria-label="Profile">
+    <a href="#about">Member of Technical Staff, Symbolic Mind</a>
+    <a href="#publications">Papers</a>
+    <a href="#talks">Talks</a>
+    <a href="https://github.com/divingdiv">GitHub</a>
+    <a href="https://www.linkedin.com/in/divyansh-goyal-34654b200/">LinkedIn</a>
+    <a href="https://orcid.org/0009-0000-2231-3030" rel="me">ORCID</a>
+    <a href="mailto:divital2004@gmail.com">Email</a>
+  </nav>
+</header>
 <main>
-<div class="intro">
-<div class="copy"><div class="label">AI Researcher</div>
-<h1>Div<span>.</span></h1>
-<div id="bio">{{bio}}</div>
-</div>
-<figure><img src="art/neuron.svg" alt="An ink drawing of a branching neuron with rust colored terminals" width="520" height="490">
-<figcaption><span>Fig. 01</span> Dendritic arbor &nbsp; / &nbsp; schematic</figcaption></figure>
-</div>
 {{experience}}
-<div id="work" data-notes="{{notes}}">{{work}}</div>
+{{overview}}
+<div class="journal">
+  <aside>
+    <div class="profile">
+      <div class="signature"><img src="art/mark.svg" alt="" width="30" height="30">divingdiv</div>
+      <figure>
+        <img src="art/neuron.svg" alt="An ink drawing of a branching neuron with rust colored terminals" width="520" height="490">
+        <figcaption><span>Fig. 02</span> Dendritic arbor</figcaption>
+      </figure>
+      <nav aria-label="On this page">
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        {{index}}
+        <span id="links">{{nav}}</span>
+      </nav>
+    </div>
+  </aside>
+  <div class="manuscript">
+    <section id="about" class="copy">
+      <div class="label">AI Researcher</div>
+      <h2>About me<span>.</span></h2>
+      <div id="bio">{{bio}}</div>
+    </section>
+    {{archive}}
+    <div id="work">{{work}}</div>
+  </div>
+</div>
 </main>
-<footer><a href="https://github.com/divingdiv/divingdiv">GitHub profile ↗</a><a href="https://github.com/divingdiv/divingdiv.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
+<footer>
+  <a href="https://github.com/divingdiv/divingdiv">GitHub profile ↗</a>
+  <a href="https://github.com/divingdiv/divingdiv.github.io">Site source ↗</a>
+  <a href="#top">Back to top ↑</a>
+</footer>
 <script type="module">
   if (location.protocol !== 'file:') import('./sync.mjs');
 </script>

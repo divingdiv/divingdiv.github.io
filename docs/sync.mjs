@@ -24,7 +24,7 @@ async function update() {
   const md=(await result.text()).trim();
   if (!md) return;
   const work=document.querySelector('#work');
-  const data=layout(md,decodeURIComponent(work.dataset.notes),render);
+  const data=layout(md,render);
   document.querySelector('#bio').innerHTML=data.bio;
   document.querySelector('#links').innerHTML=data.nav;
   work.innerHTML=data.work;

@@ -1,0 +1,99 @@
+{
+  "policy": [
+    {
+      "title": "Symbolic Mind",
+      "url": "#about",
+      "description": "Member of Technical Staff, building world models for CPUs"
+    },
+    {
+      "title": "BroadFire AI Lab",
+      "url": "https://broadfire.onrender.com/",
+      "description": "Founder, studying learning and memory"
+    },
+    {
+      "title": "Research questions",
+      "url": "#questions",
+      "description": "Active inference, planning and credit assignment"
+    },
+    {
+      "title": "Scientific software",
+      "url": "#software",
+      "description": "Julia for medical imaging, machine learning and particle physics"
+    }
+  ],
+  "entries": [
+    {
+      "id": "broadfire",
+      "type": "update",
+      "date": "2027-01",
+      "title": "Learning and memory at BroadFire AI Lab",
+      "url": "https://broadfire.onrender.com/research/"
+    },
+    {
+      "id": "medcapsnet",
+      "type": "update",
+      "date": "2026-08",
+      "title": "MedCapsNet · Capsule networks in Julia",
+      "url": "https://github.com/divingdiv/MedCapsNet"
+    },
+    {
+      "id": "juliahealth",
+      "type": "paper",
+      "date": "2026-03-07",
+      "title": "Bringing Julia to Health: A Concise Overview of JuliaHealth",
+      "short": "Bringing Julia to Health",
+      "authors": ["Jacob S. Zelko", "Carlos Castillo-Passi", "Jakub Mitura", "Divyansh Goyal", "Kosuri Lakshmi Indu", "Jay Sanjay Landge"],
+      "venue": "Proceedings of the JuliaCon Conferences",
+      "summary": "We survey the JuliaHealth ecosystem, from reading and visualising medical scans to working with health records. We show how researchers can combine Julia packages to build a workflow around a specific research question.",
+      "url": "https://proceedings.juliacon.org/papers/10.21105/jcon.00194",
+      "pdf": "https://proceedings.juliacon.org/papers/10.21105/jcon.00194.pdf",
+      "source": "https://github.com/JuliaHealth/JuliaHealthEcosystemPaper",
+      "doi": "10.21105/jcon.00194",
+      "bibKey": "Zelko2026",
+      "publisher": "The Open Journal",
+      "volume": "8",
+      "number": "81",
+      "pages": "194"
+    },
+    {
+      "id": "supervoxels",
+      "type": "writing",
+      "date": "2025-11-05",
+      "title": "Visualising 3D supervoxels in MedEye3d.jl",
+      "venue": "JuliaHealth Community Blog",
+      "summary": "How to load regions from HDF5 files, render their boundaries and compare the same location in a CT scan and a PET scan.",
+      "url": "https://juliahealth.org/JuliaHealthBlog/posts/divyansh-gsoc-2025/gsoc-2025-fellows.html"
+    },
+    {
+      "id": "paris",
+      "type": "poster",
+      "date": "2025-10-02",
+      "title": "A Digital Twin approach for Advanced Supervoxel Visualization for Multi-Image View in Medical Imaging",
+      "short": "Visualising supervoxels across CT and PET scans",
+      "venue": "JuliaCon Local Paris",
+      "summary": "The poster shows how to highlight corresponding regions in two views of the same scan. Linked crosshairs help the viewer compare anatomical structure with metabolic activity.",
+      "url": "https://pretalx.com/juliacon-local-paris-2025/talk/RHX7CG/"
+    },
+    {
+      "id": "juliahep",
+      "type": "talk",
+      "date": "2025-07-28",
+      "title": "Julia Interfaces to the HepMC3 Event Record Library",
+      "short": "HepMC3 in Julia",
+      "venue": "JuliaHEP · Princeton University",
+      "summary": "I presented the Julia interface to HepMC3, a C++ library for simulated particle collisions. The talk shows how to read event records and inspect the particles they contain.",
+      "url": "https://indico.cern.ch/event/1488852/contributions/6534573/",
+      "slides": "https://indico.cern.ch/event/1488852/contributions/6534573/attachments/3111209/5515108/hepmc3_juliahep2025.pdf",
+      "code": "https://github.com/JuliaHEP/HepMC3.jl"
+    },
+    {
+      "id": "medeye",
+      "type": "writing",
+      "date": "2024-11-01",
+      "title": "Building a more responsive medical image viewer",
+      "venue": "JuliaHealth Community Blog",
+      "summary": "What changed when I replaced event subscriptions with Julia channels in MedEye3d.jl, and how I linked two views of a scan.",
+      "url": "https://juliahealth.org/JuliaHealthBlog/posts/divyansh-gsoc/gsoc-2024-fellows.html"
+    }
+  ]
+}

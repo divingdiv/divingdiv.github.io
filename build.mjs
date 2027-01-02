@@ -1,3 +1,4 @@
+import {research} from './research.mjs';
 import {timeline} from './timeline.mjs';
 import {layout} from './docs/layout.mjs';
 import {copyFileSync} from 'node:fs';
@@ -24,8 +25,23 @@ const render = md => clean(marked.parse(md), {
 });
 const profile = read('profile.md');
 if (!profile) throw Error('Empty profile');
-const notes = readdirSync('notes').filter(n=>n.endsWith('.md')).sort().reverse()
-  .map(n=>'<article>'+render(read('notes/'+n))+'</article>').join('');
-const data = {...layout(profile, notes, render), experience: timeline(), notes: encodeURIComponent(notes)};
-const html = read('template.html').replace(/{{(nav|bio|experience|work|notes)}}/g, (_,key) => data[key]);
+const notes = readdirSync('notes').filter(n=>n.endsWith('.md')).map(file=>{
+  const date = file.slice(0,10);
+  if (!/^\d{4}-\d{2}-\d{2}/.test(date) || !Number.isFinite(Date.parse(date)) ||
+      !new Date(date).toISOString().startsWith(date)) throw Error('Expected a dated note: '+file);
+  const md = read('notes/'+file);
+  const title = md.split('\n')[0].replace(/^#+\s*/,'').trim();
+  const id = 'note-'+file.slice(0,-3).replace(/[^a-z0-9-]/gi,'-');
+  const html = render(md.replace(/^#+\s+/,'### '));
+  return {type:'note',id,date,title,html};
+});
+const data = {
+  ...layout(profile,render),
+  ...research(JSON.parse(read('research.json')),notes),
+  experience: timeline()
+};
+const html = read('template.html').replace(/{{(\w+)}}/g, (_,key) => {
+  if (!Object.hasOwn(data,key)) throw Error('Unknown template field: '+key);
+  return data[key];
+});
 writeFileSync('docs/index.html', html);

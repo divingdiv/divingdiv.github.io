@@ -1,15 +1,14 @@
-export function layout(profile,notes,render){
+export function layout(profile,render){
 const [intro,...sections]=profile.split(/^## /m);
 const nav=[], body=[];
 const add=(id,name,html)=>{
   nav.push('<a href="#'+id+'">'+name+'</a>');
   body.push('<section id="'+id+'">'+html+'</section>');
 };
-if(notes) add('notes','Notes','<h2>Notes</h2>'+notes);
 for (const section of sections) {
   const [title,...lines]=section.split('\n');
   if(title.trim()==='Research questions'){
-    add('questions','Research','<h2>Research questions</h2>'+render(lines.join('\n')));
+    add('questions','Research questions','<h2>Research questions</h2>'+render(lines.join('\n')));
   } else if(title.trim()==='Previously:' && lines[0]?.trim()==='Scientific computing in Julia.'){
     const projects=lines.slice(1).join('\n').split(/\n\s*\n/).map(part=>{
       const art = [['Medical imaging','voxels'],['Machine learning','network'],['Particle physics','tracks']].find(([key])=>part.startsWith('**'+key));

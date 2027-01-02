@@ -1,19 +1,33 @@
-# Div
+# Divyansh Goyal
 
-[Personal site](https://divingdiv.github.io/) about my research and scientific software.
+[Personal research site](https://divingdiv.github.io/) with a learning curve, recent work and a research archive. The site is static. GitHub Pages serves the contents of `docs/`.
 
-## Updating the site
+## Add a paper
 
-Edit my [public GitHub profile](https://github.com/divingdiv/divingdiv/blob/main/README.md). The site fetches that public file when opened. GitHub caching can delay changes. If the request fails or scripts are disabled the site keeps its published snapshot. The build renders Markdown as sanitized HTML. Keep the existing headings for the illustrated project layout. New sections appear as ordinary Markdown. The checked in profile.md is a snapshot for local previews.
+Open [research.json](research.json) and copy the existing paper object in `entries`. Give the new record a unique `id`, set `type` to `paper`, and fill in the official title, publication date, author list, venue and canonical URL. Keep the same id if the paper is revised so links stay valid. Only keep the optional fields that apply.
 
-For an independent update, add a Markdown file such as notes/2027-01-01.md with a heading and text. The newest filename comes first. Run `npm run sync` and commit your notes and rebuilt docs folder to main. Only add public notes.
+* Dates use `YYYY-MM-DD` or `YYYY-MM`. The newest date appears first.
+* `short` is a shorter title for the overview. `summary` is the text behind the Summary link.
+* `pdf`, `code`, `source`, `slides`, `video` and `project` are optional HTTPS links.
+* Use a bare DOI in `doi`. Copy the publisher's `bibKey`, `publisher`, `volume`, `number` and `pages` if available. The citation defaults to an article. Check the resulting BibTeX against the publisher before releasing it.
 
-## Experience
+The build creates the publication, resource links and citation. The two latest papers appear in Papers and all records feed Recent checkpoints. No edits to the page template are needed.
 
-Edit the milestones in `timeline.mjs` in chronological order and run `npm run build`. Use the month of the work, talk or publication to place each point. A negative `stem` places the label above the curve and a positive one places it below. The length is in pixels. Set `art` to the name of an SVG in `docs/art` without its extension.
+## Other updates
 
-The figure is a schematic inspired by [David Bloomin’s timeline](https://daveey.github.io/). The reward trace is illustrative. The dates represent actual milestones. Hover or focus a point to preview a note. Click or tap to keep it open and press Escape or tap again to close it. On small screens the notes appear below the curve. Native disclosures work without JavaScript.
+* Add a `talk`, `poster`, `writing` or `update` record to the same list. Give each one an id, date, title and URL. A short update links directly to its URL. The other entries have a stable link at `#entry-ID`.
+* For a note hosted here, put a Markdown file in `notes/`, for example `2027-01-02-reading.md`. Begin with a heading. It appears in Writing and Recent checkpoints.
+* Edit `policy` in [research.json](research.json) for active roles and research interests.
+* Edit [my profile README](https://github.com/divingdiv/divingdiv/blob/main/README.md) for the bio, research questions and illustrated software list. The site reads it at page load and falls back to the last built snapshot. Run `npm run sync` to refresh that snapshot. Keep the existing section headings for the illustrated layout.
 
-## Local preview
+## Preview and publish
 
-Use Node 24 or newer. Run `npm ci --ignore-scripts` and `npm run build`. Open docs/index.html. Use `npm run sync` to refresh the local snapshot from GitHub. Edit template.html and docs/style.css for the layout. Run `python3 diagrams.py` to regenerate the schematic illustrations.
+With Node 24 or newer, run `npm ci --ignore-scripts` once. Run `npm test` and `npm run build` after editing the content. Open `docs/index.html` for a local preview. Commit the source changes and generated files in `docs/` together. Pushing them to the Pages branch, `main`, publishes the changes. Only include material intended for public release.
+
+## Timeline and design
+
+The curve is an illustration inspired by [David Bloomin](https://daveey.github.io/). The research archive draws on [Heejeong Nam](https://hazel-heejeong-nam.github.io/) and [Arth Singh](https://www.arthsingh.com/). IBM Plex Sans and Mono are bundled under the [SIL Open Font License](docs/fonts/OFL.txt).
+
+The chart is curated separately so that adding a paper does not crowd the labels. Edit the milestones in [timeline.mjs](timeline.mjs) in chronological order. The month determines the horizontal position. A negative `stem` places the label above the curve and a positive one places it below. The length is in pixels. Set `art` to the name of an SVG in `docs/art/` without its extension. Check desktop and mobile label spacing after adding points.
+
+The template is in `template.html`. The archive renderer is in `research.mjs`. The styles and interactions live in `docs/style.css`, `docs/experience.css` and `docs/experience.js`. Run `python3 diagrams.py` to regenerate the original neuron and scientific software illustrations.

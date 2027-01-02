@@ -6,19 +6,19 @@ const milestones = [
     note: 'I wrote problems in maths, chemistry and astrophysics to train multimodal models.'
   },
   {
-    month: '2024-11', stem: 39, name: 'GSoC ’24', sub: 'JuliaHealth', art: 'slices',
+    month: '2024-11', stem: 40, name: 'GSoC ’24', sub: 'JuliaHealth', art: 'slices',
     title: 'Medical image viewers',
     note: 'I used Julia channels to stop images from flickering when users scroll through a scan.',
     url: 'https://juliahealth.org/JuliaHealthBlog/posts/divyansh-gsoc/gsoc-2024-fellows.html', link: 'Read my report'
   },
   {
-    month: '2025-03', stem: 119, name: 'CAMEL AI', sub: 'DevRel intern', art: 'search',
+    month: '2025-03', stem: 140, name: 'CAMEL AI', sub: 'DevRel intern', art: 'search',
     title: 'Searching 3D images',
     note: 'I built an agent that searches the CryoET Data Portal for 3D images using natural language.',
     url: 'https://github.com/divingdiv/cryoet-tomogram-search-agent', link: 'View the code'
   },
   {
-    month: '2025-05', stem: -68, name: 'SciML', sub: 'ML intern', art: 'flow',
+    month: '2025-05', stem: -74, name: 'SciML', sub: 'ML intern', art: 'flow',
     title: 'Scientific computing',
     note: 'I separated an operator’s state from the vector it acts on in SciMLOperators.jl.',
     url: 'https://github.com/SciML/SciMLOperators.jl/pull/269', link: 'View the change'
@@ -30,7 +30,7 @@ const milestones = [
     url: 'https://indico.cern.ch/event/1488852/contributions/6534573/', link: 'View the talk'
   },
   {
-    month: '2025-11', stem: -53, name: 'GSoC ’25', sub: 'JuliaHealth', art: 'voxels',
+    month: '2025-11', stem: -69, name: 'GSoC ’25', sub: 'JuliaHealth', art: 'voxels',
     title: '3D segmentation',
     note: 'I grouped voxels into 3D regions and built tools to compare them across CT and PET scans.',
     url: 'https://juliahealth.org/JuliaHealthBlog/posts/divyansh-gsoc-2025/gsoc-2025-fellows.html', link: 'Read my report'
@@ -42,7 +42,7 @@ const milestones = [
     url: '#questions', link: 'Research questions'
   },
   {
-    month: '2026-03', stem: -74, name: 'JuliaHealth', sub: 'Paper', art: 'slices',
+    month: '2026-03', stem: -89, name: 'JuliaHealth', sub: 'Paper', art: 'slices',
     title: 'Bringing Julia to Health',
     note: 'I coauthored an overview of JuliaHealth and its open source tools for health research.',
     url: 'https://proceedings.juliacon.org/papers/10.21105/jcon.00194', link: 'Read the paper'
@@ -54,7 +54,7 @@ const milestones = [
     url: 'https://github.com/divingdiv/MedCapsNet', link: 'Explore MedCapsNet'
   },
   {
-    month: '2027-01', stem: -51, name: 'BroadFire', sub: 'Founder', art: 'maze',
+    month: '2027-01', stem: -64, name: 'BroadFire', sub: 'Founder', art: 'maze',
     title: 'Learning and memory',
     note: 'At BroadFire I use a maze to ask how an agent remembers a shortcut after a long detour.',
     url: 'https://broadfire.onrender.com/research/', link: 'Visit BroadFire AI Lab'
@@ -70,13 +70,20 @@ const perMonth = 10;
 // Illustrative training trace. A fixed seed keeps the printed and live figures identical.
 function trace() {
   const raw = [], average = [];
-  let seed = 2024;
-  for (let i = 0; i <= months * perMonth; i++) {
-    const x = i / (months * perMonth);
+  let seed = 2024, ema = 334;
+  // Sample the simulated signal at a higher frequency than the SVG uses.
+  const stride = 8;
+  const count = months * perMonth * stride;
+  for (let i = 0; i <= count; i++) {
+    const x = i / count;
     seed = seed * 48271 % 2147483647;
-    const signal = 340 - 290 * (1 - Math.exp(-2.2 * x)) - 6 * Math.sin(75 * x);
-    raw.push(signal + (seed / 2147483647 - 0.5) * 13);
-    average.push(i ? average[i-1] * 0.8 + raw[i] * 0.2 : raw[i]);
+    const trend = 334 - 311 * (1 - Math.exp(-2.65 * x)) - 6.4 * Math.sin(87 * x);
+    const sample = trend + (seed / 2147483647 - 0.5) * 11;
+    ema += 0.055 * (sample - ema);
+    if (i % stride === 0) {
+      raw.push(sample);
+      average.push(ema);
+    }
   }
   return {raw, average};
 }
@@ -94,8 +101,8 @@ function checkpoint(item, average) {
     month: 'short', year: 'numeric', timeZone: 'UTC'
   });
   const left = (100 * index / (average.length - 1)).toFixed(3);
-  const top = average[index].toFixed(1);
-  return `<details name="milestone" class="checkpoint ${stem < 0 ? 'above' : 'below'}" style="--x:${left}%;--y:${top}px;--stem:${Math.abs(stem)}px">
+  const top = (100 * average[index] / 360).toFixed(3);
+  return `<details name="milestone" class="checkpoint ${stem < 0 ? 'above' : 'below'}" style="--x:${left}%;--y:${top}%;--stem:${Math.abs(stem)}px">
     <summary aria-label="${name}, ${sub}, ${date}"><span class="pin"></span><span class="event">${name}<small>${sub}</small></span></summary>
     <div class="annotation">
       <div><time datetime="${month}">${date}</time><h3>${title}</h3>
@@ -112,9 +119,10 @@ export function timeline() {
     ticks.push(`<span style="left:${m/months*100}%">${m % 12 === 0 ? firstYear + m / 12 : ''}</span>`);
   }
   return `<section id="experience" aria-labelledby="experience-title">
-  <div class="experience-heading">
-    <h2 id="experience-title">Experience</h2>
-    <div class="legend" aria-hidden="true"><span>reward (raw)</span><span>reward (EMA)</span></div>
+  <h2 id="experience-title" class="sr-only">Experience</h2>
+  <div class="legend" aria-hidden="true">
+    <span>reward (raw)</span><span>reward (EMA)</span>
+    <span class="run">run: div · step = 1 month · still training</span>
   </div>
   <figure class="history">
     <div class="pan" role="group" aria-label="Career timeline by year">
@@ -129,7 +137,7 @@ export function timeline() {
         ${milestones.map(item => checkpoint(item, average)).join('\n        ')}
       </div>
     </div>
-    <figcaption><span>Fig. 02</span> Learning curve &nbsp; / &nbsp; schematic</figcaption>
+    <figcaption class="sr-only">Figure 1. A schematic learning curve. Focus or tap a milestone to learn more.</figcaption>
   </figure>
 </section>`;
 }
