@@ -2,6 +2,12 @@
 
 [Personal research site](https://divingdiv.github.io/) with a learning curve, recent work and a research archive. The site is static. GitHub Pages serves the contents of `docs/`.
 
+## Update the resume and portrait
+
+Use [Upload files on GitHub](https://github.com/divingdiv/divingdiv.github.io/upload/main/docs) with repository write access. Name the public PDF `resume.pdf` and commit it to `main`. Both the header and the About section use [the same address](https://divingdiv.github.io/resume.pdf). Review the contact information before publishing. Visitors can view and download the file.
+
+The portrait is `docs/art/divyansh.webp`. Use a square WebP to replace it. The current image comes from the [JuliaCon Paris speaker profile](https://pretalx.com/juliacon-local-paris-2025/speaker/KBBDXE/).
+
 ## Add a paper
 
 Open [research.json](research.json) and copy the existing paper object in `entries`. Give the new record a unique `id`, set `type` to `paper`, and fill in the official title, publication date, author list, venue and canonical URL. Keep the same id if the paper is revised so links stay valid. Only keep the optional fields that apply.

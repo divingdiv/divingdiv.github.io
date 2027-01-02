@@ -9,15 +9,17 @@
 <link rel="canonical" href="https://divingdiv.github.io/">
 <link rel="preload" href="fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="stylesheet" href="experience.css?v=3">
 <script defer src="experience.js?v=3"></script>
 </head>
 <body id="top">
 <header class="masthead">
+  <img class="portrait" src="art/divyansh.webp" width="460" height="460" alt="Divyansh Goyal">
   <h1>Divyansh Goyal</h1>
+  <a class="role" href="#about">Member of Technical Staff, Symbolic Mind</a>
+  <a class="resume" href="resume.pdf" type="application/pdf" aria-label="Resume (PDF)">Resume <span aria-hidden="true">↗</span></a>
   <nav aria-label="Profile">
-    <a href="#about">Member of Technical Staff, Symbolic Mind</a>
     <a href="#publications">Papers</a>
     <a href="#talks">Talks</a>
     <a href="https://github.com/divingdiv">GitHub</a>
@@ -50,6 +52,7 @@
       <div class="label">AI Researcher</div>
       <h2>About me<span>.</span></h2>
       <div id="bio">{{bio}}</div>
+      <a class="download" href="resume.pdf" download="Divyansh Goyal Resume.pdf" type="application/pdf">Download resume (PDF) <span aria-hidden="true">↓</span></a>
     </section>
     {{archive}}
     <div id="work">{{work}}</div>
