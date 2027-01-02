@@ -8,10 +8,12 @@
 <link rel="icon" href="art/mark.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://divingdiv.github.io/">
+<link rel="stylesheet" href="experience.css">
+<script defer src="experience.js"></script>
 </head>
 <body id="top">
 <header><a class="brand" href="#top"><img src="art/mark.svg" width="30" height="30" alt="">divingdiv</a>
-<nav><span id="links">{{nav}}</span><a href="https://github.com/divingdiv">GitHub ↗</a></nav></header>
+<nav><a href="#experience">Experience</a><span id="links">{{nav}}</span><a href="https://github.com/divingdiv">GitHub ↗</a></nav></header>
 <main>
 <div class="intro">
 <div class="copy"><div class="label">AI Researcher</div>
@@ -21,7 +23,12 @@
 <figure><img src="art/neuron.svg" alt="An ink drawing of a branching neuron with rust colored terminals" width="520" height="490">
 <figcaption><span>Fig. 01</span> Dendritic arbor &nbsp; / &nbsp; schematic</figcaption></figure>
 </div>
+{{experience}}
 <div id="work" data-notes="{{notes}}">{{work}}</div>
 </main>
 <footer><a href="https://github.com/divingdiv/divingdiv">GitHub profile ↗</a><a href="https://github.com/divingdiv/divingdiv.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
-<script type="module" src="sync.mjs"></script></body></html>
+<script type="module">
+  if (location.protocol !== 'file:') import('./sync.mjs');
+</script>
+</body>
+</html>

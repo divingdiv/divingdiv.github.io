@@ -8,10 +8,12 @@
 <link rel="icon" href="art/mark.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="canonical" href="https://divingdiv.github.io/">
+<link rel="stylesheet" href="experience.css">
+<script defer src="experience.js"></script>
 </head>
 <body id="top">
 <header><a class="brand" href="#top"><img src="art/mark.svg" width="30" height="30" alt="">divingdiv</a>
-<nav><span id="links"><a href="#questions">Research</a><a href="#software">Software</a></span><a href="https://github.com/divingdiv">GitHub ↗</a></nav></header>
+<nav><a href="#experience">Experience</a><span id="links"><a href="#questions">Research</a><a href="#software">Software</a></span><a href="https://github.com/divingdiv">GitHub ↗</a></nav></header>
 <main>
 <div class="intro">
 <div class="copy"><div class="label">AI Researcher</div>
@@ -23,6 +25,106 @@
 <figure><img src="art/neuron.svg" alt="An ink drawing of a branching neuron with rust colored terminals" width="520" height="490">
 <figcaption><span>Fig. 01</span> Dendritic arbor &nbsp; / &nbsp; schematic</figcaption></figure>
 </div>
+<section id="experience" aria-labelledby="experience-title">
+  <div class="experience-heading">
+    <h2 id="experience-title">Experience</h2>
+    <div class="legend" aria-hidden="true"><span>reward (raw)</span><span>reward (EMA)</span></div>
+  </div>
+  <figure class="history">
+    <div class="pan" role="group" aria-label="Career timeline by year">
+      <div class="chart">
+        <div class="trajectory" aria-hidden="true">
+          <span class="axis">episode reward</span>
+          <svg viewBox="0 0 1000 360" preserveAspectRatio="none">
+            <path class="signal" vector-effect="non-scaling-stroke" d="M0.0,334.1 2.8,331.9 5.6,329.3 8.3,332.8 11.1,323.9 13.9,331.7 16.7,321.4 19.4,322.8 22.2,315.3 25.0,323.6 27.8,314.3 30.6,313.1 33.3,315.0 36.1,316.2 38.9,308.9 41.7,317.2 44.4,311.6 47.2,307.9 50.0,317.8 52.8,311.6 55.6,309.6 58.3,308.5 61.1,310.6 63.9,310.2 66.7,308.9 69.4,299.5 72.2,300.4 75.0,300.4 77.8,296.4 80.6,289.3 83.3,297.6 86.1,285.5 88.9,283.9 91.7,279.1 94.4,279.3 97.2,279.4 100.0,281.3 102.8,276.8 105.6,267.8 108.3,272.8 111.1,273.0 113.9,276.2 116.7,270.4 119.4,265.5 122.2,271.2 125.0,266.6 127.8,263.9 130.6,267.4 133.3,270.6 136.1,268.7 138.9,274.5 141.7,261.9 144.4,263.0 147.2,261.6 150.0,262.6 152.8,266.5 155.6,257.0 158.3,263.2 161.1,257.4 163.9,252.9 166.7,257.4 169.4,252.5 172.2,250.5 175.0,247.2 177.8,242.0 180.6,236.9 183.3,240.6 186.1,233.2 188.9,230.9 191.7,234.3 194.4,232.7 197.2,227.3 200.0,238.4 202.8,231.5 205.6,227.1 208.3,226.5 211.1,231.6 213.9,238.6 216.7,230.6 219.4,236.5 222.2,227.5 225.0,230.8 227.8,236.2 230.6,226.4 233.3,228.6 236.1,227.3 238.9,230.5 241.7,224.6 244.4,221.4 247.2,215.6 250.0,212.1 252.8,213.4 255.6,217.6 258.3,217.3 261.1,211.2 263.9,206.8 266.7,202.6 269.4,200.1 272.2,206.2 275.0,199.8 277.8,197.7 280.6,197.3 283.3,205.8 286.1,201.5 288.9,198.4 291.7,198.5 294.4,197.7 297.2,206.7 300.0,205.7 302.8,198.6 305.6,205.3 308.3,201.6 311.1,199.7 313.9,203.8 316.7,204.0 319.4,201.1 322.2,195.8 325.0,199.3 327.8,199.6 330.6,189.9 333.3,192.7 336.1,187.6 338.9,185.6 341.7,177.7 344.4,178.2 347.2,182.1 350.0,178.7 352.8,174.6 355.6,180.7 358.3,179.2 361.1,178.8 363.9,180.2 366.7,175.9 369.4,177.4 372.2,178.6 375.0,173.3 377.8,179.6 380.6,183.1 383.3,172.0 386.1,182.1 388.9,182.5 391.7,171.9 394.4,177.6 397.2,175.0 400.0,180.8 402.8,172.3 405.6,171.7 408.3,169.5 411.1,171.7 413.9,168.1 416.7,170.4 419.4,164.6 422.2,169.6 425.0,164.3 427.8,163.4 430.6,152.1 433.3,159.8 436.1,160.4 438.9,152.0 441.7,151.4 444.4,158.8 447.2,156.8 450.0,156.0 452.8,148.3 455.6,149.9 458.3,151.3 461.1,153.3 463.9,154.0 466.7,155.3 469.4,155.1 472.2,160.7 475.0,162.6 477.8,163.1 480.6,155.8 483.3,160.5 486.1,153.0 488.9,153.6 491.7,157.6 494.4,154.7 497.2,154.7 500.0,148.1 502.8,141.8 505.6,139.6 508.3,146.4 511.1,143.6 513.9,134.2 516.7,134.3 519.4,131.9 522.2,134.8 525.0,139.5 527.8,130.5 530.6,130.5 533.3,140.5 536.1,138.7 538.9,131.4 541.7,141.6 544.4,143.4 547.2,132.6 550.0,141.3 552.8,139.3 555.6,141.7 558.3,145.9 561.1,136.6 563.9,136.2 566.7,135.7 569.4,144.6 572.2,131.8 575.0,141.1 577.8,134.2 580.6,128.0 583.3,137.2 586.1,136.2 588.9,124.9 591.7,122.8 594.4,121.8 597.2,119.3 600.0,116.1 602.8,118.0 605.6,121.8 608.3,121.5 611.1,115.1 613.9,116.6 616.7,122.2 619.4,126.2 622.2,127.6 625.0,117.7 627.8,125.3 630.6,126.7 633.3,127.4 636.1,127.8 638.9,126.8 641.7,131.9 644.4,124.2 647.2,129.0 650.0,129.7 652.8,130.1 655.6,128.4 658.3,123.2 661.1,115.6 663.9,115.8 666.7,120.6 669.4,118.1 672.2,113.5 675.0,117.6 677.8,114.7 680.6,108.0 683.3,105.6 686.1,102.5 688.9,101.9 691.7,106.4 694.4,112.1 697.2,102.9 700.0,101.8 702.8,107.8 705.6,110.4 708.3,114.0 711.1,111.0 713.9,112.1 716.7,111.6 719.4,113.6 722.2,118.6 725.0,113.1 727.8,111.9 730.6,118.7 733.3,110.5 736.1,113.8 738.9,110.1 741.7,113.8 744.4,108.6 747.2,114.1 750.0,111.5 752.8,102.7 755.6,110.7 758.3,100.7 761.1,99.4 763.9,99.7 766.7,103.0 769.4,99.1 772.2,100.7 775.0,91.8 777.8,91.7 780.6,98.3 783.3,93.7 786.1,98.1 788.9,92.3 791.7,92.7 794.4,98.5 797.2,97.7 800.0,106.8 802.8,108.6 805.6,104.4 808.3,108.0 811.1,107.2 813.9,103.1 816.7,106.7 819.4,97.4 822.2,103.3 825.0,100.6 827.8,100.2 830.6,93.3 833.3,92.1 836.1,95.1 838.9,95.4 841.7,98.7 844.4,87.5 847.2,90.4 850.0,86.8 852.8,93.9 855.6,93.3 858.3,92.1 861.1,92.6 863.9,85.2 866.7,82.5 869.4,93.0 872.2,95.6 875.0,86.1 877.8,96.0 880.6,96.9 883.3,93.0 886.1,89.7 888.9,96.9 891.7,94.7 894.4,99.2 897.2,99.0 900.0,97.7 902.8,91.8 905.6,92.5 908.3,98.4 911.1,91.9 913.9,94.5 916.7,86.8 919.4,92.5 922.2,91.4 925.0,92.3 927.8,91.3 930.6,77.9 933.3,81.3 936.1,87.3 938.9,85.8 941.7,76.4 944.4,76.8 947.2,77.0 950.0,82.8 952.8,83.9 955.6,81.7 958.3,82.1 961.1,77.5 963.9,79.5 966.7,86.8 969.4,81.0 972.2,92.2 975.0,82.9 977.8,88.3 980.6,87.4 983.3,83.1 986.1,83.5 988.9,89.8 991.7,82.6 994.4,81.4 997.2,84.0 1000.0,79.7"/><path class="smoothed" vector-effect="non-scaling-stroke" d="M0.0,334.1 2.8,333.6 5.6,332.8 8.3,332.8 11.1,331.0 13.9,331.2 16.7,329.2 19.4,327.9 22.2,325.4 25.0,325.0 27.8,322.9 30.6,320.9 33.3,319.7 36.1,319.0 38.9,317.0 41.7,317.0 44.4,316.0 47.2,314.3 50.0,315.0 52.8,314.3 55.6,313.4 58.3,312.4 61.1,312.0 63.9,311.7 66.7,311.1 69.4,308.8 72.2,307.1 75.0,305.8 77.8,303.9 80.6,301.0 83.3,300.3 86.1,297.3 88.9,294.6 91.7,291.5 94.4,289.1 97.2,287.1 100.0,286.0 102.8,284.1 105.6,280.9 108.3,279.3 111.1,278.0 113.9,277.7 116.7,276.2 119.4,274.1 122.2,273.5 125.0,272.1 127.8,270.5 130.6,269.9 133.3,270.0 136.1,269.8 138.9,270.7 141.7,269.0 144.4,267.8 147.2,266.5 150.0,265.7 152.8,265.9 155.6,264.1 158.3,263.9 161.1,262.6 163.9,260.7 166.7,260.0 169.4,258.5 172.2,256.9 175.0,255.0 177.8,252.4 180.6,249.3 183.3,247.6 186.1,244.7 188.9,241.9 191.7,240.4 194.4,238.9 197.2,236.6 200.0,236.9 202.8,235.8 205.6,234.1 208.3,232.6 211.1,232.4 213.9,233.6 216.7,233.0 219.4,233.7 222.2,232.5 225.0,232.2 227.8,233.0 230.6,231.6 233.3,231.0 236.1,230.3 238.9,230.3 241.7,229.2 244.4,227.6 247.2,225.2 250.0,222.6 252.8,220.8 255.6,220.1 258.3,219.6 261.1,217.9 263.9,215.7 266.7,213.1 269.4,210.5 272.2,209.6 275.0,207.6 277.8,205.7 280.6,204.0 283.3,204.4 286.1,203.8 288.9,202.7 291.7,201.9 294.4,201.0 297.2,202.2 300.0,202.9 302.8,202.0 305.6,202.7 308.3,202.4 311.1,201.9 313.9,202.3 316.7,202.6 319.4,202.3 322.2,201.0 325.0,200.7 327.8,200.5 330.6,198.3 333.3,197.2 336.1,195.3 338.9,193.3 341.7,190.2 344.4,187.8 347.2,186.7 350.0,185.1 352.8,183.0 355.6,182.5 358.3,181.9 361.1,181.3 363.9,181.1 366.7,180.0 369.4,179.5 372.2,179.3 375.0,178.1 377.8,178.4 380.6,179.4 383.3,177.9 386.1,178.7 388.9,179.5 391.7,178.0 394.4,177.9 397.2,177.3 400.0,178.0 402.8,176.9 405.6,175.9 408.3,174.6 411.1,174.0 413.9,172.8 416.7,172.3 419.4,170.8 422.2,170.5 425.0,169.3 427.8,168.1 430.6,164.9 433.3,163.9 436.1,163.2 438.9,161.0 441.7,159.1 444.4,159.0 447.2,158.6 450.0,158.0 452.8,156.1 455.6,154.9 458.3,154.1 461.1,154.0 463.9,154.0 466.7,154.2 469.4,154.4 472.2,155.7 475.0,157.1 477.8,158.3 480.6,157.8 483.3,158.3 486.1,157.2 488.9,156.5 491.7,156.7 494.4,156.3 497.2,156.0 500.0,154.4 502.8,151.9 505.6,149.4 508.3,148.8 511.1,147.8 513.9,145.1 516.7,142.9 519.4,140.7 522.2,139.5 525.0,139.5 527.8,137.7 530.6,136.3 533.3,137.1 536.1,137.4 538.9,136.2 541.7,137.3 544.4,138.5 547.2,137.4 550.0,138.1 552.8,138.4 555.6,139.1 558.3,140.4 561.1,139.7 563.9,139.0 566.7,138.3 569.4,139.6 572.2,138.0 575.0,138.6 577.8,137.7 580.6,135.8 583.3,136.1 586.1,136.1 588.9,133.9 591.7,131.6 594.4,129.7 597.2,127.6 600.0,125.3 602.8,123.8 605.6,123.4 608.3,123.1 611.1,121.5 613.9,120.5 616.7,120.8 619.4,121.9 622.2,123.0 625.0,122.0 627.8,122.6 630.6,123.4 633.3,124.2 636.1,124.9 638.9,125.3 641.7,126.6 644.4,126.2 647.2,126.7 650.0,127.3 652.8,127.9 655.6,128.0 658.3,127.0 661.1,124.8 663.9,123.0 666.7,122.5 669.4,121.6 672.2,120.0 675.0,119.5 677.8,118.5 680.6,116.4 683.3,114.3 686.1,111.9 688.9,109.9 691.7,109.2 694.4,109.8 697.2,108.4 700.0,107.1 702.8,107.2 705.6,107.9 708.3,109.1 711.1,109.5 713.9,110.0 716.7,110.3 719.4,111.0 722.2,112.5 725.0,112.6 727.8,112.5 730.6,113.7 733.3,113.1 736.1,113.2 738.9,112.6 741.7,112.8 744.4,112.0 747.2,112.4 750.0,112.2 752.8,110.3 755.6,110.4 758.3,108.5 761.1,106.6 763.9,105.2 766.7,104.8 769.4,103.6 772.2,103.1 775.0,100.8 777.8,99.0 780.6,98.8 783.3,97.8 786.1,97.9 788.9,96.8 791.7,95.9 794.4,96.4 797.2,96.7 800.0,98.7 802.8,100.7 805.6,101.4 808.3,102.8 811.1,103.6 813.9,103.5 816.7,104.2 819.4,102.8 822.2,102.9 825.0,102.5 827.8,102.0 830.6,100.3 833.3,98.6 836.1,97.9 838.9,97.4 841.7,97.7 844.4,95.6 847.2,94.6 850.0,93.0 852.8,93.2 855.6,93.2 858.3,93.0 861.1,92.9 863.9,91.4 866.7,89.6 869.4,90.3 872.2,91.3 875.0,90.3 877.8,91.4 880.6,92.5 883.3,92.6 886.1,92.0 888.9,93.0 891.7,93.3 894.4,94.5 897.2,95.4 900.0,95.9 902.8,95.0 905.6,94.5 908.3,95.3 911.1,94.6 913.9,94.6 916.7,93.0 919.4,92.9 922.2,92.6 925.0,92.6 927.8,92.3 930.6,89.4 933.3,87.8 936.1,87.7 938.9,87.3 941.7,85.1 944.4,83.5 947.2,82.2 950.0,82.3 952.8,82.6 955.6,82.4 958.3,82.4 961.1,81.4 963.9,81.0 966.7,82.2 969.4,81.9 972.2,84.0 975.0,83.8 977.8,84.7 980.6,85.2 983.3,84.8 986.1,84.5 988.9,85.6 991.7,85.0 994.4,84.3 997.2,84.2 1000.0,83.3"/>
+          </svg>
+          <div class="ticks"><span style="left:0%">2024</span><span style="left:8.333333333333332%"></span><span style="left:16.666666666666664%"></span><span style="left:25%"></span><span style="left:33.33333333333333%">2025</span><span style="left:41.66666666666667%"></span><span style="left:50%"></span><span style="left:58.333333333333336%"></span><span style="left:66.66666666666666%">2026</span><span style="left:75%"></span><span style="left:83.33333333333334%"></span><span style="left:91.66666666666666%"></span><span style="left:100%">2027</span></div>
+        </div>
+        <details name="milestone" class="checkpoint above" style="--x:5.556%;--y:313.4px;--stem:74px">
+    <summary aria-label="Outlier, Training data, Mar 2024"><span class="pin"></span><span class="event">Outlier<small>Training data</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2024-03">Mar 2024</time><h3>Training data for AI</h3>
+      <p>I wrote problems in maths, chemistry and astrophysics to train multimodal models.</p></div>
+      <img src="art/network.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint below" style="--x:27.778%;--y:205.7px;--stem:39px">
+    <summary aria-label="GSoC ’24, JuliaHealth, Nov 2024"><span class="pin"></span><span class="event">GSoC ’24<small>JuliaHealth</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2024-11">Nov 2024</time><h3>Medical image viewers</h3>
+      <p>I used Julia channels to stop images from flickering when users scroll through a scan.</p><a href="https://juliahealth.org/JuliaHealthBlog/posts/divyansh-gsoc/gsoc-2024-fellows.html">Read my report ↗</a></div>
+      <img src="art/slices.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint below" style="--x:38.889%;--y:179.5px;--stem:119px">
+    <summary aria-label="CAMEL AI, DevRel intern, Mar 2025"><span class="pin"></span><span class="event">CAMEL AI<small>DevRel intern</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2025-03">Mar 2025</time><h3>Searching 3D images</h3>
+      <p>I built an agent that searches the CryoET Data Portal for 3D images using natural language.</p><a href="https://github.com/divingdiv/cryoet-tomogram-search-agent">View the code ↗</a></div>
+      <img src="art/search.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint above" style="--x:44.444%;--y:159.0px;--stem:68px">
+    <summary aria-label="SciML, ML intern, May 2025"><span class="pin"></span><span class="event">SciML<small>ML intern</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2025-05">May 2025</time><h3>Scientific computing</h3>
+      <p>I separated an operator’s state from the vector it acts on in SciMLOperators.jl.</p><a href="https://github.com/SciML/SciMLOperators.jl/pull/269">View the change ↗</a></div>
+      <img src="art/flow.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint below" style="--x:50.000%;--y:154.4px;--stem:63px">
+    <summary aria-label="JuliaHEP, HSF India, Jul 2025"><span class="pin"></span><span class="event">JuliaHEP<small>HSF India</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2025-07">Jul 2025</time><h3>Particle physics in Julia</h3>
+      <p>At Princeton, I presented a Julia interface for reading particle collision records from HepMC3.</p><a href="https://indico.cern.ch/event/1488852/contributions/6534573/">View the talk ↗</a></div>
+      <img src="art/tracks.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint above" style="--x:61.111%;--y:121.5px;--stem:53px">
+    <summary aria-label="GSoC ’25, JuliaHealth, Nov 2025"><span class="pin"></span><span class="event">GSoC ’25<small>JuliaHealth</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2025-11">Nov 2025</time><h3>3D segmentation</h3>
+      <p>I grouped voxels into 3D regions and built tools to compare them across CT and PET scans.</p><a href="https://juliahealth.org/JuliaHealthBlog/posts/divyansh-gsoc-2025/gsoc-2025-fellows.html">Read my report ↗</a></div>
+      <img src="art/voxels.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint below" style="--x:66.667%;--y:122.5px;--stem:110px">
+    <summary aria-label="Symbolic Mind, Technical staff, Jan 2026"><span class="pin"></span><span class="event">Symbolic Mind<small>Technical staff</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2026-01">Jan 2026</time><h3>World models on CPUs</h3>
+      <p>I study how agents use active inference to update their beliefs as new observations arrive.</p><a href="#questions">Research questions ↗</a></div>
+      <img src="art/neuron.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint above" style="--x:72.222%;--y:112.5px;--stem:74px">
+    <summary aria-label="JuliaHealth, Paper, Mar 2026"><span class="pin"></span><span class="event">JuliaHealth<small>Paper</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2026-03">Mar 2026</time><h3>Bringing Julia to Health</h3>
+      <p>I coauthored an overview of JuliaHealth and its open source tools for health research.</p><a href="https://proceedings.juliacon.org/papers/10.21105/jcon.00194">Read the paper ↗</a></div>
+      <img src="art/slices.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint below" style="--x:86.111%;--y:92.9px;--stem:63px">
+    <summary aria-label="MedCapsNet, Deep learning, Aug 2026"><span class="pin"></span><span class="event">MedCapsNet<small>Deep learning</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2026-08">Aug 2026</time><h3>Learning with few labels</h3>
+      <p>I used Flux.jl to compare capsule networks with convolutional models on small datasets.</p><a href="https://github.com/divingdiv/MedCapsNet">Explore MedCapsNet ↗</a></div>
+      <img src="art/network.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+        <details name="milestone" class="checkpoint above" style="--x:100.000%;--y:83.3px;--stem:51px">
+    <summary aria-label="BroadFire, Founder, Jan 2027"><span class="pin"></span><span class="event">BroadFire<small>Founder</small></span></summary>
+    <div class="annotation">
+      <div><time datetime="2027-01">Jan 2027</time><h3>Learning and memory</h3>
+      <p>At BroadFire I use a maze to ask how an agent remembers a shortcut after a long detour.</p><a href="https://broadfire.onrender.com/research/">Visit BroadFire AI Lab ↗</a></div>
+      <img src="art/maze.svg" width="122" height="122" alt="">
+    </div>
+  </details>
+      </div>
+    </div>
+    <figcaption><span>Fig. 02</span> Learning curve &nbsp; / &nbsp; schematic</figcaption>
+  </figure>
+</section>
 <div id="work" data-notes=""><section id="questions"><h2>Research questions</h2><p>Cognitive science and neuroscience shape how I think about learning and reasoning. Six questions guide my interests.</p>
 <ol>
 <li>How can an agent learn from experience and keep adapting as its environment changes and new information arrives?</li>
@@ -41,4 +143,8 @@
 </div></article></section></div>
 </main>
 <footer><a href="https://github.com/divingdiv/divingdiv">GitHub profile ↗</a><a href="https://github.com/divingdiv/divingdiv.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></footer>
-<script type="module" src="sync.mjs"></script></body></html>
+<script type="module">
+  if (location.protocol !== 'file:') import('./sync.mjs');
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* The graph and its labels are printed with the page, even without scripting. */
+.experience-heading, .legend {display:flex; align-items:center; justify-content:space-between}
+.experience-heading {flex-wrap:wrap; gap:16px; margin-bottom:20px}
+.experience-heading h2 {margin:0}
+.legend {gap:22px; color:var(--gray); font:12px var(--mono)}
+.legend span::before {content:""; display:inline-block; width:20px; vertical-align:middle; margin-right:7px; border-top:2px solid #b1b2aa}
+.legend span+span::before {border-color:var(--ink)}
+.history {position:relative; max-width:none; isolation:isolate}
+.history figcaption {margin-top:13px}
+.pan {display:grid; grid-template-columns:minmax(982px,1fr); overflow:auto hidden; scrollbar-width:thin; scrollbar-color:#c5c4ba transparent}
+.chart {display:grid; grid-template:360px / 1fr; margin:42px 65px 38px 72px}
+.trajectory, .checkpoint {grid-area:1 / 1}
+.trajectory {position:relative}
+.trajectory svg {width:100%; height:100%; display:block; fill:none; overflow:visible}
+.signal {stroke:#bdbeb5; stroke-width:1}
+.smoothed {stroke:var(--ink); stroke-width:2; stroke-linejoin:round}
+.axis, .ticks {font:12px var(--mono)}
+.axis {position:absolute; top:50%; left:-48px; transform:rotate(180deg) translateY(50%); writing-mode:vertical-rl}
+.ticks {position:absolute; inset:0 -30px 0 -1px; border:solid var(--ink); border-width:0 0 1px 1px; padding:0 30px 0 0; display:flex}
+.ticks span {position:relative; top:100%; flex:none; width:0; display:flex; justify-content:center; padding-top:11px; height:max-content}
+.ticks span::before {content:""; position:absolute; height:6px; top:0; border-left:1px solid var(--ink)}
+.ticks span:empty::before {height:4px; border-color:#9d9e96}
+
+.checkpoint {pointer-events:none; min-width:0}
+.checkpoint summary {
+  display:grid; place-items:center; position:relative; left:var(--x); top:var(--y);
+  width:44px; height:44px; transform:translate(-50%,-50%); cursor:pointer;
+  list-style:none; pointer-events:auto; -webkit-tap-highlight-color:transparent;
+}
+.checkpoint summary::-webkit-details-marker {display:none}
+.checkpoint summary::before {
+  content:""; position:absolute; width:30px; height:var(--stem);
+  background:repeating-linear-gradient(#aaa99f 0 2px,transparent 2px 5px) center/1px 100% no-repeat;
+}
+.above summary::before {bottom:50%}
+.below summary::before {top:50%}
+.pin {width:12px; height:12px; background:#faf9f4; border:2.4px solid #c84321; border-radius:50%; z-index:1}
+.event {position:absolute; white-space:nowrap; scroll-margin:12px; text-align:center; padding:6px; font:600 13px/1.4 var(--mono)}
+.above .event {bottom:calc(50% + var(--stem))}
+.below .event {top:calc(50% + var(--stem))}
+.event small {display:block; font:11.5px/1.45 var(--mono); color:var(--gray)}
+.checkpoint[open] .pin {background:var(--rust); box-shadow:0 0 0 5px #ac391f18; border-color:var(--rust)}
+.checkpoint[open] .event {color:var(--rust)}
+.checkpoint[open] summary::before {background-image:repeating-linear-gradient(var(--rust) 0 2px,transparent 2px 5px)}
+.checkpoint summary:focus-visible {outline:none}
+.checkpoint summary:focus-visible .event {outline:2px solid var(--rust); outline-offset:1px}
+
+/* A miniature version of the intro, placed in the open space above the trace. */
+.annotation {
+  position:absolute; top:10px; left:8.6%; width:32.4%; z-index:2;
+  display:grid; grid-template-columns:1fr 30%; gap:8px; align-items:center;
+  pointer-events:auto;
+}
+.annotation time {display:block; font:11px/1.6 var(--mono); text-transform:uppercase; color:var(--rust); letter-spacing:.09em}
+.annotation h3 {font-size:23px; margin:4px 0 7px; letter-spacing:-.035em}
+.annotation p {margin:0; font-size:14px; line-height:1.45; color:var(--gray)}
+.annotation a {display:inline-block; margin-top:8px; font:12px/1.6 var(--mono)}
+.annotation img {width:100%; height:auto; max-height:130px; object-fit:contain}
+@media (max-width:1116px){
+  .annotation {
+    width:min(430px,100%); left:50%; transform:translateX(-50%); top:453px;
+    border-top:1px solid var(--line); padding-top:14px;
+  }
+  .pan {overscroll-behavior-x:contain}
+  .history:has(details[open]) figcaption {margin-top:calc(30px + var(--note-height, 205px))}
+  .legend::after {content:'↔ Scroll'}
+  .legend {gap:16px}
+}
+@media (max-width:760px){
+  .legend {font-size:11px; gap:16px}
+  .experience-heading {margin-bottom:12px}
+  .annotation h3 {font-size:22px}
+  .annotation p {font-size:13px}
+  nav {flex-wrap:wrap}
+}
+@media (max-width:480px) {
+  header nav {width:100%; justify-content:space-between; gap:8px}
+  .annotation {grid-template-columns:1fr 26%}
+  .pan {margin:0 -6vw}
+  .chart {margin:42px 48px 36px 70px}
+}

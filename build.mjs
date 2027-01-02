@@ -1,3 +1,4 @@
+import {timeline} from './timeline.mjs';
 import {layout} from './docs/layout.mjs';
 import {copyFileSync} from 'node:fs';
 copyFileSync('node_modules/marked/lib/marked.esm.js','docs/marked.mjs');
@@ -25,5 +26,6 @@ const profile = read('profile.md');
 if (!profile) throw Error('Empty profile');
 const notes = readdirSync('notes').filter(n=>n.endsWith('.md')).sort().reverse()
   .map(n=>'<article>'+render(read('notes/'+n))+'</article>').join('');
-const data = layout(profile,notes,render);
-writeFileSync('docs/index.html',read('template.html').replace(/{{(nav|bio|work|notes)}}/g,(_,key)=>key==='notes'?encodeURIComponent(notes):data[key]));
+const data = {...layout(profile, notes, render), experience: timeline(), notes: encodeURIComponent(notes)};
+const html = read('template.html').replace(/{{(nav|bio|experience|work|notes)}}/g, (_,key) => data[key]);
+writeFileSync('docs/index.html', html);
