@@ -56,6 +56,25 @@
       "pages": "194"
     },
     {
+      "id": "sandbagging",
+      "type": "poster",
+      "date": "2026-01-11",
+      "title": "Sandbagging Detection via Static Analysis",
+      "short": "Sandbagging detection via static analysis",
+      "venue": "Apart Research · AI Manipulation Hackathon",
+      "authors": [
+        "Samuel Gélineau",
+        "Divyansh Goyal"
+      ],
+      "summary": "Can a model hide a capability during evaluation? We examined the weights of small neural networks to find an input they could never answer correctly, regardless of context. If we found no such input, the result stayed inconclusive. The poster summarises our hackathon report.",
+      "url": "https://apartresearch.com/sprints/projects/sandbagging-detection-via-static-analysis-87ip",
+      "listing": "Official listing",
+      "poster": "sandbagging",
+      "report": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/a4d8f19af3ff802b-Manipulation-Hackathon-submission_-sandbagging-detection-via-static-analysis.pdf",
+      "code": "https://github.com/gelisam/sandbagging-detection-via-static-analysis",
+      "project": "https://gelisam.com/sandbagging/"
+    },
+    {
       "id": "supervoxels",
       "type": "writing",
       "date": "2025-11-05",

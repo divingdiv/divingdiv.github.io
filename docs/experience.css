@@ -3,23 +3,27 @@
 .legend span:not(.run)::before {content:""; display:inline-block; width:18px; vertical-align:middle; margin-right:7px; border-top:2px solid #bfc0b9}
 .legend span:nth-child(2)::before {border-color:var(--ink)}
 .history {position:relative; isolation:isolate}
-.pan {display:grid; grid-template-columns:minmax(995px,1fr); overflow:auto hidden; scrollbar-width:thin; scrollbar-color:#c5c4ba transparent}
-.chart {display:grid; grid-template:clamp(336px,29.4vw,400px) / 1fr; margin:clamp(76px,7.35vw,100px) 68px clamp(42px,4.4vw,60px) 88px}
+.pan {display:grid; grid-template-columns:minmax(0,1fr)}
+.chart {
+  display:grid; grid-template:clamp(308px,min(29vw,43svh),390px) / minmax(0,1fr);
+  margin:clamp(86px,7vw,96px) clamp(48px,5vw,68px) 46px clamp(54px,6vw,82px);
+  counter-reset:milestone;
+}
 .trajectory, .checkpoint {grid-area:1 / 1}
 .trajectory {position:relative}
 .trajectory svg {width:100%; height:100%; display:block; fill:none; overflow:visible}
 .signal {stroke:#c7c8bf; stroke-width:1}
 .smoothed {stroke:var(--ink); stroke-width:2; stroke-linejoin:round}
 .axis, .ticks {font:12px var(--mono)}
-.axis {position:absolute; top:50%; left:-72px; transform:rotate(180deg) translateY(50%); writing-mode:vertical-rl}
+.axis {position:absolute; top:50%; left:clamp(-67px,-4.7vw,-42px); transform:rotate(180deg) translateY(50%); writing-mode:vertical-rl}
 .ticks {position:absolute; inset:0 -30px 0 -1px; border:solid var(--ink); border-width:0 0 1px 1px; padding:0 30px 0 0; display:flex}
 .ticks span {position:relative; top:100%; flex:none; width:0; display:flex; justify-content:center; padding-top:11px; height:max-content}
 .ticks span::before {content:""; position:absolute; height:6px; top:0; border-left:1px solid var(--ink)}
 .ticks span:empty::before {height:4px; border-color:#9d9e96}
 
-.checkpoint {pointer-events:none; min-width:0}
+.checkpoint {--y:calc(var(--ratio) * 100%); counter-increment:milestone; pointer-events:none; min-width:0}
 .checkpoint summary {
-  display:grid; place-items:center; position:relative; left:var(--x); top:var(--y);
+  display:grid; place-items:center; position:relative; left:calc(100% * var(--ratio-x)); top:var(--y);
   width:44px; height:44px; transform:translate(-50%,-50%); cursor:pointer;
   list-style:none; pointer-events:auto; -webkit-tap-highlight-color:transparent;
 }
@@ -43,8 +47,8 @@
 
 /* A miniature version of the intro, placed in the open space above the trace. */
 .annotation {
-  position:absolute; top:8%; left:10%; width:31.8%; z-index:2;
-  display:grid; grid-template-columns:1fr 30%; gap:8px; align-items:center;
+  position:absolute; top:4.5%; left:8.5%; width:30.5%; z-index:2;
+  display:grid; grid-template-columns:1fr 27%; gap:8px; align-items:center;
   pointer-events:auto;
 }
 .annotation time {display:block; font:11px/1.6 var(--mono); text-transform:uppercase; color:var(--rust); letter-spacing:.09em}
@@ -52,22 +56,89 @@
 .annotation p {margin:0; font-size:14px; line-height:1.45; color:var(--gray)}
 .annotation a {display:inline-block; margin-top:8px; font:12px/1.6 var(--mono)}
 .annotation img {width:100%; height:auto; max-height:130px; object-fit:contain}
-@media (max-width:1060px) {
-  .annotation {
-    width:min(430px,100%); left:50%; transform:translateX(-50%); top:462px;
-    border-top:1px solid var(--line); padding:16px 0;
-  }
-  .pan {overscroll-behavior-x:contain}
-  .chart {grid-template-rows:336px; margin:80px 54px 42px 88px}
-  .history:has(details[open]) {padding-bottom:calc(10px + var(--note-height,230px))}
-  .history::after {content:"← Scroll the curve →"; display:block; margin:0 0 24px; font:11px var(--mono); color:var(--gray)}
-  .history:has(details[open])::after {display:none}
+.annotation a+a {margin-left:8px}
+
+/* January 2026 has two milestones. Keep both on the genuine month tick. */
+.checkpoint.continuation summary {top:calc(var(--y) + 158px)}
+.continuation summary::after {
+  content:""; position:absolute; width:26px; height:44px; bottom:50%;
+  background:repeating-linear-gradient(#b9bab4 0 2px,transparent 2px 5px) center/1px 100% no-repeat;
 }
-@media (max-width:760px) {
-  .legend {font-size:11px; column-gap:18px}
-  .annotation h3 {font-size:22px}
+.continuation .pin {width:10px; height:10px}
+
+@media (min-width:741px) and (max-width:1220px) {
+  .checkpoint:first-of-type .event {transform:translateX(clamp(4px,55px - 4.7vw,21px))}
+}
+@media (max-width:1060px) {
+  .chart {grid-template-rows:clamp(300px,32vw,330px); margin:78px 44px 42px 50px}
+  .axis {left:-40px}
+  .event {font-size:12px; padding:3px}
+  .event small {font-size:11px}
+  .pin {width:10px; height:10px}
+}
+@media (max-width:1200px) {
+  .annotation {top:4%; left:8%; width:31%; grid-template-columns:1fr 23%}
+  .annotation h3 {font-size:20px}
   .annotation p {font-size:13px}
-  .annotation {grid-template-columns:1fr 27%}
-  .pan {margin-inline:calc(-1 * var(--pad))}
-  .chart {margin-inline:88px 48px}
+  .annotation a {font-size:11px}
+}
+@media (max-width:980px) {
+  .annotation {grid-template-columns:1fr; width:30%}
+  .annotation img {display:none}
+  .above summary::before {height:var(--lead,var(--stem))}
+  .above .event {bottom:calc(50% + var(--lead,var(--stem)))}
+  .checkpoint:nth-of-type(6) {--lead:44px}
+}
+
+/* At phone widths the same summaries form a key below the complete curve. */
+@media (max-width:740px) {
+  .legend {font-size:11px; column-gap:18px}
+  .chart {
+    --height:clamp(136px,36vw,205px); --gap:14px;
+    position:relative; grid-template:var(--height) 38px / repeat(2,minmax(0,1fr));
+    column-gap:var(--gap); margin:25px 0 22px;
+  }
+  .trajectory {grid-column:1/-1; margin-inline:16px}
+  .chart::before {content:""; grid-area:2 / 1 / 3 / -1}
+  .axis {display:none}
+  .ticks {right:0; padding:0; font-size:11px}
+  .checkpoint {grid-area:auto}
+  .checkpoint summary, .checkpoint.continuation summary {
+    display:block; position:static; place-items:normal; transform:none; width:100%; height:auto; min-height:50px;
+  }
+  .checkpoint summary::before, .continuation summary::after {display:none}
+  .pin, .continuation .pin {
+    position:absolute; left:calc(16px + (100% - 32px) * var(--ratio-x));
+    top:calc(var(--height) * var(--ratio)); width:8px; height:8px; transform:translate(-50%,-50%);
+  }
+  .pin::before {
+    content:""; position:absolute; left:50%; top:50%; height:var(--guide,17px);
+    border-left:1px dotted #96978f;
+  }
+  .pin::after {
+    content:counter(milestone); position:absolute; left:50%; top:calc(50% + var(--guide,17px));
+    transform:translateX(-50%); color:var(--gray); font:11px/16px var(--mono);
+  }
+  .above .pin::before {top:auto; bottom:50%}
+  .above .pin::after {top:auto; bottom:calc(50% + var(--guide,17px))}
+  .continuation .pin {top:calc(var(--height) * var(--ratio) + 42px); --guide:9px}
+  .event {
+    position:relative; display:block; width:100%; text-align:left; white-space:normal; border-top:1px solid var(--line);
+    padding:8px 0 8px 21px; font-size:12px;
+  }
+  .above .event, .below .event {top:auto; bottom:auto}
+  .event::before {content:counter(milestone); position:absolute; left:0; color:var(--gray); font:11px/17px var(--mono)}
+  .checkpoint[open] .pin::after, .checkpoint[open] .event::before {color:var(--rust); font-weight:600}
+  .annotation {
+    position:relative; top:auto; left:0; width:calc(200% + var(--gap)); padding:9px 0 19px;
+    grid-template-columns:1fr 24%; gap:14px;
+  }
+  .annotation img {display:block; max-height:95px}
+  .checkpoint:nth-of-type(even) .annotation {left:calc(-100% - var(--gap))}
+}
+
+@media (max-width:355px) {
+  .checkpoint summary, .checkpoint.continuation summary {min-height:56px}
+  .event {padding-left:17px; font-size:11.5px}
+  .event small {font-size:10.5px}
 }

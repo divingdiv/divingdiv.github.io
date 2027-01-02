@@ -36,10 +36,16 @@ const milestones = [
     url: 'https://juliahealth.org/JuliaHealthBlog/posts/divyansh-gsoc-2025/gsoc-2025-fellows.html', link: 'Read my report'
   },
   {
-    month: '2026-01', stem: 110, name: 'Symbolic Mind', sub: 'Technical staff', art: 'neuron',
+    month: '2026-01', stem: 66, name: 'Symbolic Mind', sub: 'Technical staff', art: 'neuron',
     title: 'World models on CPUs',
     note: 'I study how agents use active inference to update their beliefs as new observations arrive.',
     url: '#questions', link: 'Research questions'
+  },
+  {
+    month: '2026-01', sameMonth: true, stem: 12, name: 'Apart Research', sub: 'AI Safety Research', art: 'witness',
+    title: 'Sandbagging detection',
+    note: 'We checked the weights of small neural networks for signs of hidden capabilities.',
+    url: 'https://apartresearch.com/sprints/projects/sandbagging-detection-via-static-analysis-87ip', link: 'Apart listing', poster: 'posters/sandbagging.pdf'
   },
   {
     month: '2026-03', stem: -89, name: 'JuliaHealth', sub: 'Paper', art: 'slices',
@@ -100,13 +106,12 @@ function checkpoint(item, average) {
   const date = new Date(Date.UTC(year, m - 1)).toLocaleDateString('en', {
     month: 'short', year: 'numeric', timeZone: 'UTC'
   });
-  const left = (100 * index / (average.length - 1)).toFixed(3);
-  const top = (100 * average[index] / 360).toFixed(3);
-  return `<details name="milestone" class="checkpoint ${stem < 0 ? 'above' : 'below'}" style="--x:${left}%;--y:${top}%;--stem:${Math.abs(stem)}px">
-    <summary aria-label="${name}, ${sub}, ${date}"><span class="pin"></span><span class="event">${name}<small>${sub}</small></span></summary>
+  const ratio = (average[index] / 360).toFixed(5);
+  return `<details name="milestone" class="checkpoint ${item.sameMonth ? 'continuation ' : ''}${stem < 0 ? 'above' : 'below'}" style="--ratio-x:${(index / (average.length - 1)).toFixed(5)};--ratio:${ratio};--stem:${Math.abs(stem)}px">
+    <summary aria-label="${name}, ${sub}, ${date}"><span class="pin" aria-hidden="true"></span><span class="event">${name}<small>${sub}</small></span></summary>
     <div class="annotation">
       <div><time datetime="${month}">${date}</time><h3>${title}</h3>
-      <p>${note}</p>${url ? `<a href="${url}">${link} ↗</a>` : ''}</div>
+      <p>${note}</p>${url ? `<a href="${url}">${link} ↗</a>` : ''}${item.poster ? ` <a href="${item.poster}">Poster PDF ↗</a>` : ''}</div>
       <img src="art/${art}.svg" width="122" height="122" alt="">
     </div>
   </details>`;

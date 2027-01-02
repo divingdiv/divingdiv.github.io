@@ -35,3 +35,12 @@ test('reject broken metadata before replacing the site', () => {
   assert.throws(()=>render([{...paper,authors:[]}]), /authors/);
   assert.throws(()=>render([{...paper,url:'javascript:void(0)'}]), /URL/);
 });
+
+test('the sandbagging poster has separate links for the official listing and the site poster', () => {
+  const data = render([{ ...paper, id:'sandbagging', type:'poster', poster:'sandbagging',
+    listing:'Official listing', report:'https://example.org/report.pdf' }]);
+  assert.match(data.archive,/href="https:\/\/example.org\/paper">Official listing/);
+  assert.match(data.archive,/href="posters\/sandbagging.pdf">Poster PDF/);
+  assert.match(data.archive,/href="https:\/\/example.org\/report.pdf">Report PDF/);
+  assert.doesNotMatch(data.archive,/BibTeX/);
+});

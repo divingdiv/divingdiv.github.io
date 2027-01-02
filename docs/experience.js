@@ -1,6 +1,6 @@
 // Native disclosures handle a tap or a key press if scripts are unavailable.
 const figure = document.querySelector('.history');
-const scroller = figure.querySelector('.pan');
+const compact = matchMedia('(max-width: 740px)');
 let pinned = null;
 let pending;
 
@@ -16,21 +16,13 @@ function dismiss() {
   show(null);
 }
 
-// On a narrow screen, reserve the actual height of the note below the plot.
-const sizeNote = new ResizeObserver(entries => {
-  for (const {target} of entries) {
-    if (target.offsetHeight) figure.style.setProperty('--note-height', target.offsetHeight + 'px');
-  }
-});
-
 for (const point of figure.querySelectorAll('.checkpoint')) {
   const control = point.querySelector('summary');
   const label = point.querySelector('.event');
-  sizeNote.observe(point.querySelector('.annotation'));
 
   // Passing across an intervening stem on the way to a link should not swap notes.
   function preview(event) {
-    if (event.pointerType !== 'mouse' || pinned || point.open || figure.querySelector(':focus-visible')) return;
+    if (compact.matches || event.pointerType !== 'mouse' || pinned || point.open || figure.querySelector(':focus-visible')) return;
     clearTimeout(pending);
     if (figure.querySelector('[open]')) pending = setTimeout(() => show(point), 130);
     else show(point);
@@ -68,6 +60,3 @@ document.addEventListener('keydown', event => {
   if (current?.contains(document.activeElement)) current.querySelector('summary').focus({preventScroll:true});
   dismiss();
 });
-
-// Start at the most recent work on phones.
-scroller.scrollLeft = scroller.scrollWidth;

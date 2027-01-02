@@ -44,10 +44,14 @@ function article(item) {
   const {title, url, type, venue, summary, authors} = item;
   const paper = type==='paper';
   const tag = type==='poster' ? 'Poster' : type==='talk' ? 'Talk' : '';
-  const resources = {pdf:'PDF', slides:'Slides', code:'Code', source:'Source', video:'Video', project:'Project'};
+  const resources = {report:'Report PDF', pdf:'PDF', slides:'Slides', code:'Code', source:'Source', video:'Video', project:'Project'};
   const links = Object.entries(resources).filter(([key])=>item[key]).map(([key,label])=>link(item[key],label));
   if (paper && item.doi) links.push(link('https://doi.org/'+item.doi,'DOI'));
-  if (tag) links.unshift(link(url, type==='poster' ? 'Abstract' : 'Event'));
+  if (item.poster) {
+    if (!/^[a-z0-9-]+$/.test(item.poster)) throw Error('Invalid local poster name');
+    links.unshift(`<a href="posters/${item.poster}.pdf">Poster PDF</a>`);
+  }
+  if (tag) links.unshift(link(url, item.listing || (type==='poster' ? 'Abstract' : 'Event')));
   return `<article class="record" id="entry-${item.id}">
     <div class="record-meta">${stamp(item,10)}${tag ? ' · '+tag : ''}${venue ? ' · '+escape(venue) : ''}</div>
     <h3>${link(url,title)}</h3>
